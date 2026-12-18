@@ -1,0 +1,45 @@
+{
+  "suite": "libero_10",
+  "task_id": 5,
+  "task": "libero_10_task5",
+  "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+  "language": "pick up the book and place it in the back compartment of the caddy",
+  "task_relevant_entities": [
+    "black_book_1",
+    "desk_caddy_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task5.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task05/task05_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 234,
+  "object_list": [
+    "black_book_1",
+    "desk_caddy_1",
+    "study_table"
+  ],
+  "available_entities": [
+    "black_book_1",
+    "desk_caddy_1",
+    "gripper",
+    "study_table"
+  ],
+  "initial_scene_entities": [
+    "black_book_1",
+    "study_table"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(black_book_1, study_table)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(black_book_1, study_table)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "contact(gripper, black_book_1)",
+    "inside(black_book_1, desk_caddy_1)",
+    "state(gripper, transitioning)"
+  ]
+}

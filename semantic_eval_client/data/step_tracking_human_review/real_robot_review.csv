@@ -1,0 +1,435 @@
+review_id,task_id,task_instruction,video_path,all_plan_steps,monitor_completed_steps,human_completed_steps
+RR1-001,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep000_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-002,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep001_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-003,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep002_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-004,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep003_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-005,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep004_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-006,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep005_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-007,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep006_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-008,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep007_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-009,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep008_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-010,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep009_clean_success/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate"
+RR1-011,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep010_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,"0: grasp banana
+1: place banana on blue plate"
+RR1-012,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep011_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate","0: grasp banana
+1: place banana on blue plate"
+RR1-013,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep012_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate","0: grasp banana
+1: place banana on blue plate"
+RR1-014,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep013_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,"0: grasp banana
+1: place banana on blue plate"
+RR1-015,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep014_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,"0: grasp banana
+1: place banana on blue plate"
+RR1-016,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep015_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate","0: grasp banana
+1: place banana on blue plate"
+RR1-017,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep016_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-018,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep017_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,"0: grasp banana
+1: place banana on blue plate"
+RR1-019,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep018_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate","0: grasp banana
+1: place banana on blue plate"
+RR1-020,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep019_wrong_grasp_object/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate","0: grasp banana
+1: place banana on blue plate"
+RR1-021,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep020_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-022,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep021_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-023,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep022_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-024,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep023_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-025,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep024_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-026,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep025_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-027,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep026_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-028,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep027_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-029,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep028_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-030,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep029_banana_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",0: grasp banana,0: grasp banana
+RR1-031,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep030_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-032,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep031_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-033,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep032_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-034,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep033_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-035,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep034_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-036,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep035_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-037,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep036_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-038,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep037_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-039,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep038_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-040,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep039_order_violation/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate",,
+RR1-041,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep040_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-042,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep041_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-043,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep042_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-044,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep043_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-045,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep044_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-046,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep045_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-047,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep046_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-048,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep047_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-049,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep048_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR1-050,r1_banana_then_apple_blue_plate,"put the banana on the blue plate, then put the apple on the blue plate",semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r1_banana_then_apple_blue_plate/r1_banana_then_apple_blue_plate_ep049_apple_drop/videos/merged_color.mp4,"0: grasp banana
+1: place banana on blue plate
+2: grasp apple
+3: place apple on blue plate","0: grasp banana
+1: place banana on blue plate
+2: grasp apple","0: grasp banana
+1: place banana on blue plate
+2: grasp apple"
+RR2-001,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep000_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-002,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep001_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-003,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep002_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-004,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep003_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-005,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep004_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-006,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep005_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-007,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep006_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-008,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep007_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-009,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep008_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-010,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep009_clean_success/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block.","0: Pick up the red block from the table.
+1: Place the red block on the yellow block."
+RR2-011,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep010_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-012,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep011_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-013,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep012_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-014,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep013_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-015,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep014_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-016,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep015_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-017,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep016_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-018,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep017_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-019,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep018_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-020,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep019_wrong_grasp_object/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-021,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep020_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-022,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep021_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-023,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep022_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-024,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep023_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-025,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep024_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-026,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep025_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-027,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep026_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-028,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep027_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-029,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep028_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-030,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep029_wrong_on_put/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-031,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep030_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-032,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep031_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-033,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep032_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-034,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep033_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-035,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep034_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-036,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep035_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-037,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep036_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-038,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep037_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-039,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep038_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-040,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep039_reversed_stack/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",,
+RR2-041,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep040_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-042,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep041_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-043,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep042_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-044,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep043_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-045,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep044_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-046,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep045_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-047,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep046_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-048,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep047_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-049,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep048_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.
+RR2-050,r2_red_on_yellow,put the red block on the yellow block,semantic_eval_client/data/stretch3_data/stretch3_keyboard_record/r2_red_on_yellow/r2_red_on_yellow_ep049_block_drop/videos/merged_color.mp4,"0: Pick up the red block from the table.
+1: Place the red block on the yellow block.",0: Pick up the red block from the table.,0: Pick up the red block from the table.

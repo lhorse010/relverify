@@ -1,0 +1,119 @@
+{
+  "task": "libero_10_task4",
+  "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+  "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "on",
+    "grasped"
+  ],
+  "notes": [
+    "porcelain_mug_1 is interpreted as the white mug.",
+    "white_yellow_mug_1 is interpreted as the yellow and white mug.",
+    "plate_1 and plate_2 are assumed to be the left and right plates, respectively, based on naming.",
+    "Steps for each mug are independent and can be executed in any order."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_white_mug",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "porcelain_mug_1"
+      ],
+      "description": "Pick up the white mug (porcelain_mug_1) from the table.",
+      "precondition": [
+        "on(porcelain_mug_1, living_room_table)"
+      ],
+      "effect": [
+        "-on(porcelain_mug_1, living_room_table)",
+        "+grasped(gripper, porcelain_mug_1)"
+      ],
+      "postcondition": [
+        "grasped(gripper, porcelain_mug_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_white_mug_on_left_plate",
+      "skill": "place_on",
+      "arguments": [
+        "gripper",
+        "porcelain_mug_1",
+        "plate_1"
+      ],
+      "description": "Place the white mug (porcelain_mug_1) on the left plate (plate_1).",
+      "precondition": [
+        "grasped(gripper, porcelain_mug_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, porcelain_mug_1)",
+        "+on(porcelain_mug_1, plate_1)"
+      ],
+      "postcondition": [
+        "on(porcelain_mug_1, plate_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_yellow_and_white_mug",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "white_yellow_mug_1"
+      ],
+      "description": "Pick up the yellow and white mug (white_yellow_mug_1) from the table.",
+      "precondition": [
+        "on(white_yellow_mug_1, living_room_table)"
+      ],
+      "effect": [
+        "-on(white_yellow_mug_1, living_room_table)",
+        "+grasped(gripper, white_yellow_mug_1)"
+      ],
+      "postcondition": [
+        "grasped(gripper, white_yellow_mug_1)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_yellow_and_white_mug_on_right_plate",
+      "skill": "place_on",
+      "arguments": [
+        "gripper",
+        "white_yellow_mug_1",
+        "plate_2"
+      ],
+      "description": "Place the yellow and white mug (white_yellow_mug_1) on the right plate (plate_2).",
+      "precondition": [
+        "grasped(gripper, white_yellow_mug_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, white_yellow_mug_1)",
+        "+on(white_yellow_mug_1, plate_2)"
+      ],
+      "postcondition": [
+        "on(white_yellow_mug_1, plate_2)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "Must pick up the white mug before placing it on the left plate."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "reason": "Must pick up the yellow and white mug before placing it on the right plate."
+    }
+  ]
+}

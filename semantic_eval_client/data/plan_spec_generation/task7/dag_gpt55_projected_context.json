@@ -1,0 +1,62 @@
+{
+  "suite": "libero_10",
+  "task_id": 7,
+  "task": "libero_10_task7",
+  "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+  "language": "put both the alphabet soup and the cream cheese box in the basket",
+  "focus_objects": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1"
+  ],
+  "distractor_entities": [
+    "living_room_table"
+  ],
+  "observed_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "available_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "initial_relations": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "full_initial_relations": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task7",
+    "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "language": "put both the alphabet soup and the cream cheese box in the basket",
+    "focus_objects": [
+      "alphabet_soup_1",
+      "cream_cheese_1",
+      "basket_1"
+    ],
+    "distractor_entities": [
+      "living_room_table"
+    ],
+    "notes": [
+      "alphabet_soup_1 and cream_cheese_1 are the movable objects to place in basket_1.",
+      "living_room_table is only a support surface and not needed to verify the final goal."
+    ]
+  }
+}

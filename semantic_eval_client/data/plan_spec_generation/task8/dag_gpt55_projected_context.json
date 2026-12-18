@@ -1,0 +1,62 @@
+{
+  "suite": "libero_10",
+  "task_id": 8,
+  "task": "libero_10_task8",
+  "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "language": "put both moka pots on the stove",
+  "focus_objects": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "moka_pot_2"
+  ],
+  "distractor_entities": [
+    "table"
+  ],
+  "observed_entities": [
+    "flat_stove_1",
+    "gripper",
+    "moka_pot_1",
+    "moka_pot_2",
+    "table"
+  ],
+  "available_entities": [
+    "flat_stove_1",
+    "gripper",
+    "moka_pot_1",
+    "moka_pot_2",
+    "table"
+  ],
+  "initial_relations": [
+    "on(moka_pot_1, table)",
+    "on(moka_pot_2, table)",
+    "state(flat_stove_1, open)",
+    "state(gripper, transitioning)"
+  ],
+  "full_initial_relations": [
+    "on(moka_pot_1, table)",
+    "on(moka_pot_2, table)",
+    "state(flat_stove_1, open)",
+    "state(gripper, transitioning)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task8",
+    "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "language": "put both moka pots on the stove",
+    "focus_objects": [
+      "flat_stove_1",
+      "moka_pot_1",
+      "moka_pot_2"
+    ],
+    "distractor_entities": [
+      "table"
+    ],
+    "notes": [
+      "Both moka pots are explicitly mentioned and must be placed on the stove.",
+      "flat_stove_1 is the target surface."
+    ]
+  }
+}

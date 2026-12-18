@@ -1,0 +1,64 @@
+{
+  "suite": "libero_10",
+  "task_id": 4,
+  "task": "libero_10_task4",
+  "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+  "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "task_relevant_entities": [
+    "plate_1",
+    "plate_2",
+    "white_yellow_mug_1",
+    "porcelain_mug_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task4.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task04/task04_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 275,
+  "object_list": [
+    "living_room_table",
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "available_entities": [
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "initial_scene_entities": [
+    "living_room_table",
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(plate_1, living_room_table)",
+    "on(plate_2, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "on(white_yellow_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(plate_1, living_room_table)",
+    "on(plate_2, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "on(white_yellow_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "near(porcelain_mug_1, plate_1)",
+    "near(white_yellow_mug_1, plate_2)",
+    "on(plate_1, living_room_table)",
+    "on(plate_2, living_room_table)",
+    "on(porcelain_mug_1, plate_1)",
+    "on(white_yellow_mug_1, plate_2)",
+    "state(gripper, transitioning)"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "task": "r2_red_on_yellow",
+  "task_name": "STRETCH3_put_the_red_block_on_the_yellow_block",
+  "language": "put the red block on the yellow block",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "red_block",
+    "yellow_block",
+    "table",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "empty",
+    "grasped",
+    "on"
+  ],
+  "notes": [
+    "The goal is satisfied when red_block is on yellow_block and the gripper is empty.",
+    "blue_block is a distractor and is excluded from the task-relevant entities.",
+    "This task has one semantic dependency chain, so the DAG has one prerequisite edge from picking red_block to placing it on yellow_block.",
+    "The observed gripper state is converted into empty(gripper) to verify release after placement."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_red_block",
+      "skill": "pick_up",
+      "arguments": [
+        "red_block"
+      ],
+      "description": "Pick up the red block from the table.",
+      "precondition": [
+        "on(red_block, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, red_block)",
+        "-empty(gripper)",
+        "-on(red_block, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, red_block)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_red_block_on_yellow_block",
+      "skill": "place_on",
+      "arguments": [
+        "red_block",
+        "yellow_block"
+      ],
+      "description": "Place the red block on the yellow block.",
+      "precondition": [
+        "grasped(gripper, red_block)",
+        "on(yellow_block, table)"
+      ],
+      "effect": [
+        "+empty(gripper)",
+        "+on(red_block, yellow_block)",
+        "-grasped(gripper, red_block)"
+      ],
+      "postcondition": [
+        "empty(gripper)",
+        "on(red_block, yellow_block)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The red block must be grasped before it can be placed on the yellow block."
+    }
+  ]
+}

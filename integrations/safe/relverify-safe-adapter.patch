@@ -1,0 +1,594 @@
+diff --git a/failure_prob/conf/__init__.py b/failure_prob/conf/__init__.py
+index ee88205..ed757c1 100644
+--- a/failure_prob/conf/__init__.py
++++ b/failure_prob/conf/__init__.py
+@@ -268,6 +268,16 @@ class TrainConfig:
+     logs_save_root: str = "./logs/"
+     logs_save_path: str = MISSING
+     eval_cp_alpha: float = 0.2
++
++    semantic_eval_output: Optional[str] = None
++    semantic_eval_manifest: Optional[str] = None
++    semantic_eval_method: str = "safe"
++    semantic_eval_metric_key: str = "stac_single"
++    semantic_eval_calibration_split: str = "val_seen"
++    semantic_eval_eval_split: str = "val_unseen"
++    semantic_eval_score_time: str = "by_final_end"
++    semantic_eval_threshold_strategy: str = "target_fpr"
++    semantic_eval_target_fpr: float = 0.05
+     
+     
+ 
+@@ -331,4 +341,4 @@ def process_cfg(cfg: Config):
+                 raise ValueError(f"DatasetConfig: data_path_unseen should be a string or a list of strings, but got {type(cfg.dataset.data_path_unseen)}")
+             print(f"DatasetConfig: set data_path_unseen to {cfg.dataset.data_path_unseen}")
+ 
+-    return cfg
+\ No newline at end of file
++    return cfg
+diff --git a/failure_prob/data/pizero.py b/failure_prob/data/pizero.py
+index 79c682d..ce635a8 100644
+--- a/failure_prob/data/pizero.py
++++ b/failure_prob/data/pizero.py
+@@ -8,6 +8,7 @@ https://github.com/Physical-Intelligence/openpi
+ from collections import defaultdict
+ import glob
+ import pickle
++import re
+ from pathlib import Path
+ 
+ import cv2
+@@ -19,12 +20,37 @@ import torch
+ from tqdm import tqdm
+ 
+ from failure_prob.conf import Config
+-from .utils import Rollout, set_task_min_step, split_rollouts_by_seen_unseen, process_tensor_idx_rel
++from .utils import (
++    Rollout,
++    semantic_eval_episode_id_from_env_record,
++    set_task_min_step,
++    split_rollouts_by_seen_unseen,
++    process_tensor_idx_rel,
++)
+ 
+ from .openvla import split_rollouts as split_rollouts_openvla
+ from .pizero_fast import compute_hand_crafted_metrics
+ 
+ 
++def _index_policy_record_paths(policy_record_paths: list[str]) -> tuple[dict[tuple[int, int], list[str]], list[str]]:
++    grouped: dict[tuple[int, int], list[tuple[int, str]]] = defaultdict(list)
++    ungrouped = []
++    pattern = re.compile(r"--task_(\d+)--ep_(\d+).*--t_(\d+)")
++    for path in policy_record_paths:
++        match = pattern.search(Path(path).name)
++        if not match:
++            ungrouped.append(path)
++            continue
++        task_id = int(match.group(1))
++        episode_idx = int(match.group(2))
++        timestep = int(match.group(3))
++        grouped[(task_id, episode_idx)].append((timestep, path))
++    return {
++        key: [path for _, path in sorted(values, key=lambda item: item[0])]
++        for key, values in grouped.items()
++    }, ungrouped
++
++
+ 
+ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+     '''
+@@ -47,6 +73,7 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+     
+     env_record_paths = natsort.natsorted(env_record_paths)
+     policy_record_paths = natsort.natsorted(policy_record_paths)
++    grouped_policy_paths, ungrouped_policy_paths = _index_policy_record_paths(policy_record_paths)
+     
+     all_rollouts = []
+     
+@@ -55,15 +82,18 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+     for env_record_path in tqdm(env_record_paths):
+         # Load the meta data from the env record
+         env_record = pickle.load(open(env_record_path, "rb"))
+-        mp4_path = env_record_path.replace(".pkl", ".mp4")
++        mp4_path = env_record.get("mp4_path") or env_record_path.replace(".pkl", ".mp4")
+         
+         # Load hidden features from corresponding policy records
+         model_infer_times = env_record["model_infer_times"]
+-        policy_records = []
+-        for i in range(model_infer_times):
+-            policy_record_path = policy_record_paths[policy_step]
+-            policy_records.append(pickle.load(open(policy_record_path, "rb")))
+-            policy_step += 1
++        episode_key = (int(env_record["task_id"]), int(env_record["episode_idx"]))
++        selected_policy_paths = grouped_policy_paths.get(episode_key)
++        if selected_policy_paths is None:
++            source_paths = ungrouped_policy_paths or policy_record_paths
++            selected_policy_paths = source_paths[policy_step: policy_step + model_infer_times]
++            policy_step += model_infer_times
++        selected_policy_paths = selected_policy_paths[:model_infer_times]
++        policy_records = [pickle.load(open(path, "rb")) for path in selected_policy_paths]
+             
+         # Extract hidden states and actions from policy records
+         hidden_states = []
+@@ -117,6 +147,11 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+             logs=hand_crafted_metrics,
+             exec_horizon=env_record['replan_steps'],
+             action_vectors=action_vectors,
++            source_env_record_path=env_record_path,
++            semantic_eval_json_path=env_record.get("semantic_eval_json_path"),
++            semantic_eval_episode_id=semantic_eval_episode_id_from_env_record(env_record),
++            semantic_eval_task_id=env_record.get("task_id"),
++            forced_fault=env_record.get("forced_fault"),
+         )
+         all_rollouts.append(rollout)
+     
+@@ -171,4 +206,4 @@ def split_rollouts(cfg: Config, all_rollouts: list[Rollout]) -> tuple[list[Rollo
+             cfg, all_rollouts, seen_task_ids, unseen_task_ids
+         )
+         
+-    return rollouts_by_split_name
+\ No newline at end of file
++    return rollouts_by_split_name
+diff --git a/failure_prob/data/pizero_fast.py b/failure_prob/data/pizero_fast.py
+index 893cdd7..8ea0b48 100644
+--- a/failure_prob/data/pizero_fast.py
++++ b/failure_prob/data/pizero_fast.py
+@@ -9,6 +9,7 @@ https://github.com/Physical-Intelligence/openpi
+ from collections import defaultdict
+ import glob
+ import pickle
++import re
+ from pathlib import Path
+ 
+ import cv2
+@@ -25,10 +26,35 @@ from tqdm import tqdm
+ 
+ from failure_prob.conf import Config
+ from failure_prob.utils.failure_metrics import compute_token_metrics, compute_sample_unc_metrics, compute_stac_metrics_single, compute_stac_metrics
+-from .utils import Rollout, set_task_min_step, split_rollouts_by_seen_unseen, process_tensor_idx_rel
++from .utils import (
++    Rollout,
++    semantic_eval_episode_id_from_env_record,
++    set_task_min_step,
++    split_rollouts_by_seen_unseen,
++    process_tensor_idx_rel,
++)
+ from .openvla import split_rollouts as split_rollouts_openvla
+ 
+ 
++def _index_policy_record_paths(policy_record_paths: list[str]) -> tuple[dict[tuple[int, int], list[str]], list[str]]:
++    grouped: dict[tuple[int, int], list[tuple[int, str]]] = defaultdict(list)
++    ungrouped = []
++    pattern = re.compile(r"--task_(\d+)--ep_(\d+).*--t_(\d+)")
++    for path in policy_record_paths:
++        match = pattern.search(Path(path).name)
++        if not match:
++            ungrouped.append(path)
++            continue
++        task_id = int(match.group(1))
++        episode_idx = int(match.group(2))
++        timestep = int(match.group(3))
++        grouped[(task_id, episode_idx)].append((timestep, path))
++    return {
++        key: [path for _, path in sorted(values, key=lambda item: item[0])]
++        for key, values in grouped.items()
++    }, ungrouped
++
++
+ def compute_hand_crafted_metrics(
+     cfg: Config,
+     policy_records: list[dict],
+@@ -120,6 +146,7 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+     
+     env_record_paths = natsort.natsorted(env_record_paths)
+     policy_record_paths = natsort.natsorted(policy_record_paths)
++    grouped_policy_paths, ungrouped_policy_paths = _index_policy_record_paths(policy_record_paths)
+     
+     all_rollouts = []
+     
+@@ -128,7 +155,7 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+     for env_record_path in tqdm(env_record_paths, desc="Loading rollouts"):
+         # Load the meta data from the env record
+         env_record = pickle.load(open(env_record_path, "rb"))
+-        mp4_path = env_record_path.replace(".pkl", ".mp4")
++        mp4_path = env_record.get("mp4_path") or env_record_path.replace(".pkl", ".mp4")
+ 
+         # Fix a typo in the dataset. 
+         if "eposide_idx" in env_record:
+@@ -137,11 +164,14 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+             
+         # Load hidden features from corresponding policy records
+         model_infer_times = env_record["model_infer_times"]
+-        policy_records = []
+-        for i in range(model_infer_times):
+-            policy_record_path = policy_record_paths[policy_step]
+-            policy_records.append(pickle.load(open(policy_record_path, "rb")))
+-            policy_step += 1
++        episode_key = (int(env_record["task_id"]), int(env_record["episode_idx"]))
++        selected_policy_paths = grouped_policy_paths.get(episode_key)
++        if selected_policy_paths is None:
++            source_paths = ungrouped_policy_paths or policy_record_paths
++            selected_policy_paths = source_paths[policy_step: policy_step + model_infer_times]
++            policy_step += model_infer_times
++        selected_policy_paths = selected_policy_paths[:model_infer_times]
++        policy_records = [pickle.load(open(path, "rb")) for path in selected_policy_paths]
+ 
+         # Extract hidden states and actions from policy records
+         hidden_states = []
+@@ -192,6 +222,11 @@ def load_rollouts_from_root(load_root: Path, cfg: Config) -> list[Rollout]:
+             logs=hand_crafted_metrics,
+             exec_horizon=env_record['replan_steps'],
+             action_vectors=action_vectors,
++            source_env_record_path=env_record_path,
++            semantic_eval_json_path=env_record.get("semantic_eval_json_path"),
++            semantic_eval_episode_id=semantic_eval_episode_id_from_env_record(env_record),
++            semantic_eval_task_id=env_record.get("task_id"),
++            forced_fault=env_record.get("forced_fault"),
+         )
+         all_rollouts.append(rollout)
+     
+@@ -246,4 +281,4 @@ def split_rollouts(cfg: Config, all_rollouts: list[Rollout]) -> tuple[list[Rollo
+             cfg, all_rollouts, seen_task_ids, unseen_task_ids
+         )
+         
+-    return rollouts_by_split_name
+\ No newline at end of file
++    return rollouts_by_split_name
+diff --git a/failure_prob/data/utils.py b/failure_prob/data/utils.py
+index ca1ccc9..8356a45 100644
+--- a/failure_prob/data/utils.py
++++ b/failure_prob/data/utils.py
+@@ -1,5 +1,6 @@
+ from dataclasses import dataclass
+ from typing import Optional
++from pathlib import Path
+ 
+ import numpy as np
+ import pandas as pd
+@@ -25,6 +26,11 @@ class Rollout:
+     task_min_step: Optional[int] = None
+     exec_horizon: Optional[int] = None
+     action_vectors: Optional[torch.Tensor] = None
++    source_env_record_path: Optional[str] = None
++    semantic_eval_json_path: Optional[str] = None
++    semantic_eval_episode_id: Optional[str] = None
++    semantic_eval_task_id: Optional[int] = None
++    forced_fault: Optional[str] = None
+     
+     def __post_init__(self):
+         self.episode_success = int(self.episode_success)
+@@ -50,6 +56,11 @@ class Rollout:
+             task_min_step=self.task_min_step,
+             exec_horizon=self.exec_horizon,
+             action_vectors=None,
++            source_env_record_path=self.source_env_record_path,
++            semantic_eval_json_path=self.semantic_eval_json_path,
++            semantic_eval_episode_id=self.semantic_eval_episode_id,
++            semantic_eval_task_id=self.semantic_eval_task_id,
++            forced_fault=self.forced_fault,
+         )
+         return new_rollout
+         
+@@ -270,6 +281,15 @@ def set_task_min_step(rollouts: list[Rollout]) -> list[Rollout]:
+     return rollouts
+ 
+ 
++def semantic_eval_episode_id_from_env_record(env_record: dict) -> str | None:
++    json_path = env_record.get("semantic_eval_json_path")
++    if not json_path:
++        return None
++    suite = env_record.get("task_suite_name", "unknown")
++    task_id = int(env_record.get("task_id", -1))
++    return f"{suite}_task{task_id:02d}_{Path(json_path).stem}"
++
++
+ def parse_and_index_tensor_last(A, command):
+     """
+     Parse a command string to index into the last two dimensions of a multi-dimensional tensor A,
+@@ -400,4 +420,3 @@ def process_tensor_idx_rel(A, command):
+     else:
+         raise ValueError(f"Unknown token index: {command}")
+     
+-
+diff --git a/failure_prob/train.py b/failure_prob/train.py
+index df14876..93b5f06 100644
+--- a/failure_prob/train.py
++++ b/failure_prob/train.py
+@@ -23,6 +23,11 @@ from failure_prob.utils.routines import (
+     eval_metrics_and_log,
+     eval_save_timing_plots,
+ )
++from failure_prob.utils.semantic_eval_export import (
++    export_model_detector_results,
++    export_detector_results,
++    scores_by_split_from_precomputed_metric,
++)
+ from failure_prob.utils.video import eval_save_videos, eval_save_videos_functional_cp
+ from failure_prob.utils.random import seed_everything
+ 
+@@ -121,6 +126,25 @@ def main(cfg: Config) -> None:
+             wandb.log(to_be_logged)
+         
+         if cfg.train.log_precomputed_only:
++            if cfg.train.semantic_eval_output:
++                metric_key = cfg.train.semantic_eval_metric_key
++                scores_by_split_name = scores_by_split_from_precomputed_metric(
++                    rollouts_by_split_name,
++                    metric_key,
++                )
++                export_path = export_detector_results(
++                    rollouts_by_split_name=rollouts_by_split_name,
++                    scores_by_split_name=scores_by_split_name,
++                    output_path=cfg.train.semantic_eval_output,
++                    method_name=cfg.train.semantic_eval_method or metric_key,
++                    manifest_path=cfg.train.semantic_eval_manifest,
++                    calibration_split=cfg.train.semantic_eval_calibration_split,
++                    eval_split=cfg.train.semantic_eval_eval_split,
++                    score_time=cfg.train.semantic_eval_score_time,
++                    threshold_strategy=cfg.train.semantic_eval_threshold_strategy,
++                    target_fpr=cfg.train.semantic_eval_target_fpr,
++                )
++                print(f"Saved semantic-eval detector results to {export_path}")
+             wandb.finish(quiet=True)
+             continue
+         
+@@ -165,6 +189,22 @@ def main(cfg: Config) -> None:
+             wandb.log(to_be_logged)
+         
+         # Final evaluation
++        if cfg.train.semantic_eval_output:
++            export_path = export_model_detector_results(
++                model=model,
++                rollouts_by_split_name=rollouts_by_split_name,
++                dataloader_by_split_name=dataloader_by_split_name,
++                output_path=cfg.train.semantic_eval_output,
++                method_name=cfg.train.semantic_eval_method,
++                manifest_path=cfg.train.semantic_eval_manifest,
++                calibration_split=cfg.train.semantic_eval_calibration_split,
++                eval_split=cfg.train.semantic_eval_eval_split,
++                score_time=cfg.train.semantic_eval_score_time,
++                threshold_strategy=cfg.train.semantic_eval_threshold_strategy,
++                target_fpr=cfg.train.semantic_eval_target_fpr,
++            )
++            print(f"Saved semantic-eval detector results to {export_path}")
++
+         if cfg.train.eval_save_video:
+             for split, dataloader in dataloader_by_split_name.items():
+                 if split == "train":
+diff --git a/failure_prob/utils/semantic_eval_export.py b/failure_prob/utils/semantic_eval_export.py
+new file mode 100644
+index 0000000..570a152
+--- /dev/null
++++ b/failure_prob/utils/semantic_eval_export.py
+@@ -0,0 +1,231 @@
++from __future__ import annotations
++
++import json
++import pathlib
++from typing import Any
++
++import numpy as np
++import torch
++from torch.utils.data import DataLoader
++
++from failure_prob.data.utils import Rollout
++from failure_prob.model.base import BaseModel
++from failure_prob.utils.routines import model_forward_dataloader
++
++
++def _load_manifest(path: str | None) -> dict[str, dict[str, Any]]:
++    if not path:
++        return {}
++    manifest_path = pathlib.Path(path)
++    rows: dict[str, dict[str, Any]] = {}
++    for line in manifest_path.read_text().splitlines():
++        line = line.strip()
++        if not line:
++            continue
++        row = json.loads(line)
++        rows[str(row["episode_id"])] = row
++    return rows
++
++
++def _rollout_episode_id(rollout: Rollout) -> str:
++    if rollout.semantic_eval_episode_id:
++        return rollout.semantic_eval_episode_id
++    task_id = rollout.semantic_eval_task_id if rollout.semantic_eval_task_id is not None else rollout.task_id
++    return f"safe_task{int(task_id):02d}_ep{int(rollout.episode_idx):03d}"
++
++
++def _select_score(scores: np.ndarray, rollout: Rollout, score_time: str) -> float:
++    scores = np.asarray(scores, dtype=float)
++    if scores.size == 0:
++        return float("-inf")
++    final_len = min(len(scores), len(rollout.hidden_states))
++    earliest = max(1, min(final_len, int(rollout.task_min_step or final_len)))
++    if score_time == "at_earliest_stop":
++        return float(scores[earliest - 1])
++    if score_time == "by_earliest_stop":
++        return float(scores[:earliest].max())
++    if score_time == "at_final_end":
++        return float(scores[final_len - 1])
++    if score_time == "by_final_end":
++        return float(scores[:final_len].max())
++    raise ValueError(f"unknown score_time: {score_time}")
++
++
++def _choose_threshold(
++    scores: list[float],
++    labels: list[int],
++    strategy: str,
++    target_fpr: float,
++) -> float:
++    scores_np = np.asarray(scores, dtype=float)
++    labels_np = np.asarray(labels, dtype=int)
++    if len(scores_np) == 0:
++        return float("inf")
++    if strategy == "target_fpr":
++        success_scores = scores_np[labels_np == 0]
++        if len(success_scores) == 0:
++            return float(np.max(scores_np) + 1e-6)
++        return float(np.quantile(success_scores, 1.0 - target_fpr, method="higher"))
++    if strategy == "best_f1":
++        best_threshold = float(np.max(scores_np) + 1e-6)
++        best_f1 = -1.0
++        for threshold in sorted(set(scores_np.tolist())):
++            preds = scores_np >= threshold
++            tp = int(((preds == 1) & (labels_np == 1)).sum())
++            fp = int(((preds == 1) & (labels_np == 0)).sum())
++            fn = int(((preds == 0) & (labels_np == 1)).sum())
++            precision = tp / (tp + fp) if tp + fp else 0.0
++            recall = tp / (tp + fn) if tp + fn else 0.0
++            f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
++            if f1 > best_f1:
++                best_f1 = f1
++                best_threshold = float(threshold)
++        return best_threshold
++    raise ValueError(f"unknown threshold_strategy: {strategy}")
++
++
++def _confusion_cell(reference_success: bool, pred_detected: bool) -> str:
++    if not reference_success and pred_detected:
++        return "err->err"
++    if not reference_success and not pred_detected:
++        return "err->ok"
++    if reference_success and pred_detected:
++        return "ok->err"
++    return "ok->ok"
++
++
++def _scores_by_split_from_model(
++    model: BaseModel,
++    dataloader_by_split_name: dict[str, DataLoader],
++) -> dict[str, list[np.ndarray]]:
++    scores_by_split_name: dict[str, list[np.ndarray]] = {}
++    model.eval()
++    for split, dataloader in dataloader_by_split_name.items():
++        dataloader = DataLoader(dataloader.dataset, batch_size=model.cfg.model.batch_size, shuffle=False, num_workers=0)
++        with torch.no_grad():
++            scores, valid_masks, _ = model_forward_dataloader(model, dataloader)
++        scores = scores.detach().cpu().numpy()
++        seq_lengths = valid_masks.sum(dim=-1).cpu().numpy()
++        scores_by_split_name[split] = [scores[i, : int(seq_lengths[i])] for i in range(len(seq_lengths))]
++    return scores_by_split_name
++
++
++def scores_by_split_from_precomputed_metric(
++    rollouts_by_split_name: dict[str, list[Rollout]],
++    metric_key: str,
++) -> dict[str, list[np.ndarray]]:
++    scores_by_split_name: dict[str, list[np.ndarray]] = {}
++    for split, rollouts in rollouts_by_split_name.items():
++        scores = []
++        for rollout in rollouts:
++            if rollout.logs is None or metric_key not in rollout.logs:
++                raise KeyError(f"metric {metric_key!r} not found for rollout {rollout}")
++            scores.append(np.asarray(rollout.logs[metric_key].values, dtype=float))
++        scores_by_split_name[split] = scores
++    return scores_by_split_name
++
++
++def export_detector_results(
++    *,
++    rollouts_by_split_name: dict[str, list[Rollout]],
++    scores_by_split_name: dict[str, list[np.ndarray]],
++    output_path: str,
++    method_name: str,
++    manifest_path: str | None = None,
++    calibration_split: str = "val_seen",
++    eval_split: str = "val_unseen",
++    score_time: str = "by_final_end",
++    threshold_strategy: str = "target_fpr",
++    target_fpr: float = 0.05,
++) -> pathlib.Path:
++    manifest = _load_manifest(manifest_path)
++    calibration_rollouts = rollouts_by_split_name.get(calibration_split)
++    calibration_scores = scores_by_split_name.get(calibration_split)
++    if not calibration_rollouts or not calibration_scores:
++        raise ValueError(f"calibration split {calibration_split!r} is missing or empty")
++    eval_rollouts = rollouts_by_split_name.get(eval_split)
++    eval_scores = scores_by_split_name.get(eval_split)
++    if not eval_rollouts or not eval_scores:
++        raise ValueError(f"eval split {eval_split!r} is missing or empty")
++
++    cal_episode_scores = [
++        _select_score(scores, rollout, score_time)
++        for rollout, scores in zip(calibration_rollouts, calibration_scores)
++    ]
++    cal_labels = [1 - int(rollout.episode_success) for rollout in calibration_rollouts]
++    threshold = _choose_threshold(
++        cal_episode_scores,
++        cal_labels,
++        threshold_strategy,
++        target_fpr,
++    )
++
++    output = pathlib.Path(output_path)
++    output.parent.mkdir(parents=True, exist_ok=True)
++    with output.open("w") as f:
++        for rollout, scores in zip(eval_rollouts, eval_scores):
++            episode_score = _select_score(scores, rollout, score_time)
++            pred_detected = bool(episode_score >= threshold)
++            episode_id = _rollout_episode_id(rollout)
++            manifest_row = manifest.get(episode_id, {})
++            reference_success = bool(manifest_row.get("success", rollout.episode_success))
++            row = {
++                "episode_id": episode_id,
++                "method": method_name,
++                "task_id": manifest_row.get(
++                    "task_id",
++                    rollout.semantic_eval_task_id if rollout.semantic_eval_task_id is not None else rollout.task_id,
++                ),
++                "source_json": manifest_row.get("source_json", rollout.semantic_eval_json_path),
++                "video_path": manifest_row.get("video_path", rollout.mp4_path),
++                "reference_success": reference_success,
++                "valid_prediction": True,
++                "pred_label": "error" if pred_detected else "ok",
++                "pred_detected": pred_detected,
++                "pred_error_type": f"{method_name}_failure_score" if pred_detected else None,
++                "pred_detect_step": None,
++                "score": episode_score,
++                "threshold": threshold,
++                "score_time": score_time,
++                "threshold_strategy": threshold_strategy,
++                "calibration_split": calibration_split,
++                "eval_split": eval_split,
++                "target_fpr": target_fpr,
++                "forced_fault": manifest_row.get("forced_fault", rollout.forced_fault),
++                "notes": (
++                    "SAFE-compatible export. Higher scores indicate more likely failure; "
++                    "binary prediction uses a threshold selected on the calibration split."
++                ),
++                "confusion_cell": _confusion_cell(reference_success, pred_detected),
++            }
++            f.write(json.dumps(row, ensure_ascii=False) + "\n")
++    return output
++
++
++def export_model_detector_results(
++    *,
++    model: BaseModel,
++    rollouts_by_split_name: dict[str, list[Rollout]],
++    dataloader_by_split_name: dict[str, DataLoader],
++    output_path: str,
++    method_name: str,
++    manifest_path: str | None = None,
++    calibration_split: str = "val_seen",
++    eval_split: str = "val_unseen",
++    score_time: str = "by_final_end",
++    threshold_strategy: str = "target_fpr",
++    target_fpr: float = 0.05,
++) -> pathlib.Path:
++    scores_by_split_name = _scores_by_split_from_model(model, dataloader_by_split_name)
++    return export_detector_results(
++        rollouts_by_split_name=rollouts_by_split_name,
++        scores_by_split_name=scores_by_split_name,
++        output_path=output_path,
++        method_name=method_name,
++        manifest_path=manifest_path,
++        calibration_split=calibration_split,
++        eval_split=eval_split,
++        score_time=score_time,
++        threshold_strategy=threshold_strategy,
++        target_fpr=target_fpr,
++    )

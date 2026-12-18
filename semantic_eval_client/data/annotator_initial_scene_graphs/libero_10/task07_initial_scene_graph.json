@@ -1,0 +1,59 @@
+{
+  "suite": "libero_10",
+  "task_id": 7,
+  "task": "libero_10_task7",
+  "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+  "language": "put both the alphabet soup and the cream cheese box in the basket",
+  "task_relevant_entities": [
+    "alphabet_soup_1",
+    "cream_cheese_1",
+    "basket_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task7.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task07/task07_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 242,
+  "object_list": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "living_room_table"
+  ],
+  "available_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "initial_scene_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "living_room_table"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "inside(alphabet_soup_1, basket_1)",
+    "inside(cream_cheese_1, basket_1)",
+    "near(alphabet_soup_1, basket_1)",
+    "near(alphabet_soup_1, cream_cheese_1)",
+    "near(cream_cheese_1, basket_1)",
+    "on(basket_1, living_room_table)",
+    "on(cream_cheese_1, alphabet_soup_1)",
+    "state(gripper, open)"
+  ]
+}

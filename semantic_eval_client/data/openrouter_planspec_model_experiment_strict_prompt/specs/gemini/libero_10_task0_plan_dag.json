@@ -1,0 +1,117 @@
+{
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "task_name": "libero_10_task0",
+  "language": "put both the alphabet soup and the tomato sauce in the basket",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "alphabet_soup_1",
+    "tomato_sauce_1",
+    "basket_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "allowed_predicates": [
+    "on",
+    "inside",
+    "grasped"
+  ],
+  "notes": [
+    "The task involves placing two different objects into a container. The order of placing the objects is not specified, so the two sub-tasks (picking and placing the soup, and picking and placing the sauce) are modeled as independent branches in the DAG."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_alphabet_soup",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "alphabet_soup_1"
+      ],
+      "description": "Pick up the alphabet soup from the living room table.",
+      "precondition": [
+        "on(alphabet_soup_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, alphabet_soup_1)",
+        "-on(alphabet_soup_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, alphabet_soup_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_alphabet_soup_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "gripper",
+        "alphabet_soup_1",
+        "basket_1"
+      ],
+      "description": "Place the alphabet soup inside the basket.",
+      "precondition": [
+        "grasped(gripper, alphabet_soup_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, alphabet_soup_1)",
+        "+inside(alphabet_soup_1, basket_1)"
+      ],
+      "postcondition": [
+        "inside(alphabet_soup_1, basket_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_tomato_sauce",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "tomato_sauce_1"
+      ],
+      "description": "Pick up the tomato sauce from the living room table.",
+      "precondition": [
+        "on(tomato_sauce_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, tomato_sauce_1)",
+        "-on(tomato_sauce_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, tomato_sauce_1)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_tomato_sauce_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "gripper",
+        "tomato_sauce_1",
+        "basket_1"
+      ],
+      "description": "Place the tomato sauce inside the basket.",
+      "precondition": [
+        "grasped(gripper, tomato_sauce_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, tomato_sauce_1)",
+        "+inside(tomato_sauce_1, basket_1)"
+      ],
+      "postcondition": [
+        "inside(tomato_sauce_1, basket_1)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The alphabet soup must be held by the gripper before it can be placed in the basket."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "reason": "The tomato sauce must be held by the gripper before it can be placed in the basket."
+    }
+  ]
+}

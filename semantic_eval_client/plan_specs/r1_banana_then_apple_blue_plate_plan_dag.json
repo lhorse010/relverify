@@ -1,0 +1,94 @@
+{
+  "task_id": "r1_banana_then_apple_blue_plate",
+  "task_description": "put the banana on the blue plate, then put the apple on the blue plate",
+  "objects": ["banana", "apple", "blue_plate", "table", "gripper"],
+  "terminal_goal": [
+    "empty(gripper)",
+    "on(banana, blue_plate)",
+    "on(apple, blue_plate)"
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "grasp_banana",
+      "skill": "grasp",
+      "arguments": ["banana", "gripper"],
+      "precondition": [
+        "empty(gripper)",
+        "on(banana, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, banana)",
+        "-empty(gripper)",
+        "-on(banana, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, banana)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_banana_on_blue_plate",
+      "skill": "place",
+      "arguments": ["banana", "blue_plate"],
+      "precondition": [
+        "grasped(gripper, banana)",
+        "on(blue_plate, table)"
+      ],
+      "effect": [
+        "+empty(gripper)",
+        "+on(banana, blue_plate)",
+        "-grasped(gripper, banana)"
+      ],
+      "postcondition": [
+        "empty(gripper)",
+        "on(banana, blue_plate)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "grasp_apple",
+      "skill": "grasp",
+      "arguments": ["apple", "gripper"],
+      "precondition": [
+        "empty(gripper)",
+        "on(apple, table)",
+        "on(banana, blue_plate)"
+      ],
+      "effect": [
+        "+grasped(gripper, apple)",
+        "-empty(gripper)",
+        "-on(apple, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, apple)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_apple_on_blue_plate",
+      "skill": "place",
+      "arguments": ["apple", "blue_plate"],
+      "precondition": [
+        "grasped(gripper, apple)",
+        "on(banana, blue_plate)",
+        "on(blue_plate, table)"
+      ],
+      "effect": [
+        "+empty(gripper)",
+        "+on(apple, blue_plate)",
+        "-grasped(gripper, apple)"
+      ],
+      "postcondition": [
+        "empty(gripper)",
+        "on(banana, blue_plate)",
+        "on(apple, blue_plate)"
+      ]
+    }
+  ],
+  "dependencies": [
+    [0, 1],
+    [1, 2],
+    [2, 3]
+  ]
+}

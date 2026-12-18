@@ -1,0 +1,89 @@
+{
+  "task": "libero_10_task2",
+  "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+  "language": "turn on the stove and put the moka pot on it",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "table",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "grasped",
+    "on",
+    "state"
+  ],
+  "notes": [
+    "The stove-on goal is represented as state(flat_stove_1, open) because the DSL uses open/closed for on/off articulated entities.",
+    "The initial state(gripper, transitioning) is intentionally omitted because it is not allowed in the specification.",
+    "Turning on the stove and moving the moka pot are independent goal branches; only picking up the moka pot must precede placing it on the stove."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "turn_on_flat_stove",
+      "skill": "turn_on",
+      "arguments": [
+        "flat_stove_1"
+      ],
+      "description": "Turn on the flat stove.",
+      "precondition": [
+        "state(flat_stove_1, closed)"
+      ],
+      "effect": [
+        "-state(flat_stove_1, closed)",
+        "+state(flat_stove_1, open)"
+      ],
+      "postcondition": [
+        "state(flat_stove_1, open)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "pick_up_moka_pot",
+      "skill": "pick_up",
+      "arguments": [
+        "moka_pot_1"
+      ],
+      "description": "Pick up the moka pot from the table.",
+      "precondition": [
+        "on(moka_pot_1, table)"
+      ],
+      "effect": [
+        "-on(moka_pot_1, table)",
+        "+grasped(gripper, moka_pot_1)"
+      ],
+      "postcondition": [
+        "grasped(gripper, moka_pot_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "place_moka_pot_on_flat_stove",
+      "skill": "place_on",
+      "arguments": [
+        "moka_pot_1",
+        "flat_stove_1"
+      ],
+      "description": "Place the moka pot on the flat stove.",
+      "precondition": [
+        "grasped(gripper, moka_pot_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, moka_pot_1)",
+        "+on(moka_pot_1, flat_stove_1)"
+      ],
+      "postcondition": [
+        "on(moka_pot_1, flat_stove_1)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 1,
+      "to": 2,
+      "reason": "The moka pot must be grasped before it can be placed on the stove."
+    }
+  ]
+}

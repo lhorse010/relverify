@@ -1,0 +1,58 @@
+{
+  "suite": "libero_10",
+  "task_id": 6,
+  "task": "libero_10_task6",
+  "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "task_relevant_entities": [
+    "plate_1",
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task6.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task06/task06_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 203,
+  "object_list": [
+    "chocolate_pudding_1",
+    "living_room_table",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "available_entities": [
+    "chocolate_pudding_1",
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "initial_scene_entities": [
+    "chocolate_pudding_1",
+    "living_room_table",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(chocolate_pudding_1, living_room_table)",
+    "on(plate_1, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(chocolate_pudding_1, living_room_table)",
+    "on(plate_1, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "grasped(gripper, chocolate_pudding_1)",
+    "near(porcelain_mug_1, plate_1)",
+    "on(chocolate_pudding_1, living_room_table)",
+    "on(plate_1, living_room_table)",
+    "on(porcelain_mug_1, plate_1)",
+    "right_of(chocolate_pudding_1, plate_1)",
+    "state(gripper, closed)"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "suite": "libero_10",
+  "task_id": 6,
+  "task": "libero_10_task6",
+  "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "focus_objects": [
+    "chocolate_pudding_1",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "distractor_entities": [
+    "living_room_table"
+  ],
+  "observed_entities": [
+    "chocolate_pudding_1",
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "available_entities": [
+    "chocolate_pudding_1",
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "porcelain_mug_1"
+  ],
+  "initial_relations": [
+    "on(chocolate_pudding_1, living_room_table)",
+    "on(plate_1, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "full_initial_relations": [
+    "on(chocolate_pudding_1, living_room_table)",
+    "on(plate_1, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task6",
+    "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    "focus_objects": [
+      "chocolate_pudding_1",
+      "plate_1",
+      "porcelain_mug_1"
+    ],
+    "distractor_entities": [
+      "living_room_table"
+    ],
+    "notes": [
+      "porcelain_mug_1 is the only observed mug and is treated as the white mug.",
+      "plate_1 is both the target surface for the mug and the spatial reference for placing the chocolate pudding to its right."
+    ]
+  }
+}

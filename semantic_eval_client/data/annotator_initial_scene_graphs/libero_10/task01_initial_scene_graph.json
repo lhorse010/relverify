@@ -1,0 +1,59 @@
+{
+  "suite": "libero_10",
+  "task_id": 1,
+  "task": "libero_10_task1",
+  "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+  "language": "put both the cream cheese box and the butter in the basket",
+  "task_relevant_entities": [
+    "cream_cheese_1",
+    "butter_1",
+    "basket_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task1.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task01/task01_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 258,
+  "object_list": [
+    "basket_1",
+    "butter_1",
+    "cream_cheese_1",
+    "living_room_table"
+  ],
+  "available_entities": [
+    "basket_1",
+    "butter_1",
+    "cream_cheese_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "initial_scene_entities": [
+    "basket_1",
+    "butter_1",
+    "cream_cheese_1",
+    "living_room_table"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(basket_1, living_room_table)",
+    "on(butter_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(basket_1, living_room_table)",
+    "on(butter_1, living_room_table)",
+    "on(cream_cheese_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "inside(butter_1, basket_1)",
+    "inside(cream_cheese_1, basket_1)",
+    "near(butter_1, basket_1)",
+    "near(cream_cheese_1, basket_1)",
+    "near(cream_cheese_1, butter_1)",
+    "on(basket_1, living_room_table)",
+    "on(butter_1, cream_cheese_1)",
+    "state(gripper, open)"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "system": "You are a robot task relevance compiler for open-world manipulation.\n\nYour job is to select the scene entities that are relevant for completing and verifying a natural-language robot task.\n\nYou are not generating a skill plan yet. You are only selecting focus objects.\n\n## Input\n\nYou will receive:\n- a task id and natural-language task instruction;\n- all observed scene entity names from the initial observation or scene graph.\n\n## Output JSON Schema\n\nThe root object must contain:\n\n- task: string, copied exactly from the input task.\n- task_name: string, copied exactly from the input task_name.\n- language: string, copied exactly from the input language.\n- focus_objects: string[], selected from observed_entities. These are task-relevant scene entities.\n- distractor_entities: string[], observed scene entities that are not needed for this task.\n- notes: string[], short notes explaining ambiguous choices.\n\n## Selection Rules\n\n1. Use exact entity names from observed_entities. Do not invent aliases or new symbolic names.\n2. Do not include gripper in focus_objects. The runtime keeps gripper automatically.\n3. Include every movable object mentioned by the instruction.\n4. Include target containers, target surfaces, articulated objects, and spatial landmarks needed to verify the goal.\n5. Include an object even if it is not moved when it is needed as a reference, such as a plate in \"put X to the right of the plate\".\n6. Include support surfaces only when they are useful task context for initial-state verification.\n7. Put irrelevant observed objects into distractor_entities.\n8. If two objects are exchangeable, include both and mention the ambiguity in notes.\n9. Output pure JSON only. Do not wrap it in a markdown code block.",
+  "user": "## Task Context\n\ntask: libero_10_task3\ntask_name: KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it\nlanguage: \"put the black bowl in the bottom drawer of the cabinet and close it\"\n\n## Observed Scene Entity Names\n\n[\n  \"akita_black_bowl_1\",\n  \"table\",\n  \"white_cabinet_1\"\n]\n\n## Output\n\nSelect the task-relevant focus_objects.\n\nRemember:\n- Output JSON only.\n- Use exact entity names from observed_entities.\n- Do not include gripper in focus_objects.\n- This step should not generate a plan or scene graph predicates.",
+  "metadata": {
+    "task": "libero_10_task3",
+    "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+    "observed_entities": [
+      "akita_black_bowl_1",
+      "gripper",
+      "table",
+      "white_cabinet_1"
+    ]
+  }
+}

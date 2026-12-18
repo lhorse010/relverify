@@ -1,0 +1,6 @@
+model,openrouter_model_id,structurally_valid_after_regeneration,semantically_correct_specs,failure_recall,false_positive_rate
+GPT-5.5,openai/gpt-5.5,10/10,10/10,0.9369747899159664,0.0
+Claude Sonnet 4,anthropic/claude-sonnet-4,10/10,10/10,0.9369747899159664,0.0
+Gemini 2.5 Pro,google/gemini-2.5-pro,10/10,10/10,0.9369747899159664,0.0
+GPT-4.1,openai/gpt-4.1,10/10,10/10,0.9369747899159664,0.0
+GPT-4.1 Mini,openai/gpt-4.1-mini,10/10,9/10,0.9453781512605042,0.09923664122137404

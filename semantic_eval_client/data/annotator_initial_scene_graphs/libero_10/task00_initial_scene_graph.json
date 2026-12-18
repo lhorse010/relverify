@@ -1,0 +1,59 @@
+{
+  "suite": "libero_10",
+  "task_id": 0,
+  "task": "libero_10_task0",
+  "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+  "language": "put both the alphabet soup and the tomato sauce in the basket",
+  "task_relevant_entities": [
+    "alphabet_soup_1",
+    "tomato_sauce_1",
+    "basket_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task0.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/_tmp_openpi_plan_spec_demo_replay_events_probe/libero_10/task00/task00_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 388,
+  "object_list": [
+    "alphabet_soup_1",
+    "basket_1",
+    "living_room_table",
+    "tomato_sauce_1"
+  ],
+  "available_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "gripper",
+    "living_room_table",
+    "tomato_sauce_1"
+  ],
+  "initial_scene_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "living_room_table",
+    "tomato_sauce_1"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(tomato_sauce_1, living_room_table)",
+    "state(gripper, open)"
+  ],
+  "initial_relations": [
+    "on(alphabet_soup_1, living_room_table)",
+    "on(basket_1, living_room_table)",
+    "on(tomato_sauce_1, living_room_table)",
+    "state(gripper, open)"
+  ],
+  "final_relations": [
+    "inside(alphabet_soup_1, basket_1)",
+    "inside(tomato_sauce_1, basket_1)",
+    "near(alphabet_soup_1, basket_1)",
+    "near(alphabet_soup_1, tomato_sauce_1)",
+    "near(tomato_sauce_1, basket_1)",
+    "on(basket_1, living_room_table)",
+    "on(tomato_sauce_1, alphabet_soup_1)",
+    "state(gripper, open)"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "task": "libero_10_task7",
+  "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+  "language": "put both the alphabet soup and the cream cheese box in the basket",
+  "task_relevant_entities": [
+    "alphabet_soup_1",
+    "basket_1",
+    "cream_cheese_1",
+    "gripper",
+    "living_room_table"
+  ],
+  "allowed_predicates": [
+    "on",
+    "inside",
+    "grasped"
+  ],
+  "notes": [
+    "The goal is achieved when both alphabet_soup_1 and cream_cheese_1 are inside basket_1.",
+    "The two objects are exchangeable for the task goal; the plan uses the language order by placing alphabet_soup_1 first.",
+    "The initial state(gripper, transitioning) predicate is ignored because it is not reliable for verification."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_alphabet_soup",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "alphabet_soup_1"
+      ],
+      "description": "Pick up the alphabet soup from the living room table.",
+      "precondition": [
+        "on(alphabet_soup_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, alphabet_soup_1)",
+        "-on(alphabet_soup_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, alphabet_soup_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_alphabet_soup_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "gripper",
+        "alphabet_soup_1",
+        "basket_1"
+      ],
+      "description": "Place the alphabet soup in the basket.",
+      "precondition": [
+        "grasped(gripper, alphabet_soup_1)"
+      ],
+      "effect": [
+        "+inside(alphabet_soup_1, basket_1)",
+        "-grasped(gripper, alphabet_soup_1)"
+      ],
+      "postcondition": [
+        "inside(alphabet_soup_1, basket_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_cream_cheese",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "cream_cheese_1"
+      ],
+      "description": "Pick up the cream cheese box from the living room table.",
+      "precondition": [
+        "on(cream_cheese_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, cream_cheese_1)",
+        "-on(cream_cheese_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, cream_cheese_1)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_cream_cheese_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "gripper",
+        "cream_cheese_1",
+        "basket_1"
+      ],
+      "description": "Place the cream cheese box in the basket.",
+      "precondition": [
+        "grasped(gripper, cream_cheese_1)"
+      ],
+      "effect": [
+        "+inside(cream_cheese_1, basket_1)",
+        "-grasped(gripper, cream_cheese_1)"
+      ],
+      "postcondition": [
+        "inside(cream_cheese_1, basket_1)"
+      ]
+    }
+  ]
+}

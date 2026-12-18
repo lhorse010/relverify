@@ -1,0 +1,119 @@
+{
+  "task": "libero_10_task6",
+  "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "chocolate_pudding_1",
+    "plate_1",
+    "porcelain_mug_1",
+    "living_room_table",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "on",
+    "grasped",
+    "right_of"
+  ],
+  "notes": [
+    "The mug must be placed on the plate, and the pudding must be placed to the right of the plate.",
+    "The two placement actions are independent and can be performed in any order.",
+    "Grasp and place actions are separated for each object to allow for runtime verification of each semantic step."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_porcelain_mug_1",
+      "skill": "pick_up",
+      "arguments": [
+        "porcelain_mug_1"
+      ],
+      "description": "Pick up the white mug from the living room table.",
+      "precondition": [
+        "on(porcelain_mug_1, living_room_table)"
+      ],
+      "effect": [
+        "-on(porcelain_mug_1, living_room_table)",
+        "+grasped(gripper, porcelain_mug_1)"
+      ],
+      "postcondition": [
+        "grasped(gripper, porcelain_mug_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_porcelain_mug_1_on_plate_1",
+      "skill": "place_on",
+      "arguments": [
+        "porcelain_mug_1",
+        "plate_1"
+      ],
+      "description": "Place the white mug on the plate.",
+      "precondition": [
+        "grasped(gripper, porcelain_mug_1)",
+        "on(plate_1, living_room_table)"
+      ],
+      "effect": [
+        "-grasped(gripper, porcelain_mug_1)",
+        "+on(porcelain_mug_1, plate_1)"
+      ],
+      "postcondition": [
+        "on(porcelain_mug_1, plate_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_chocolate_pudding_1",
+      "skill": "pick_up",
+      "arguments": [
+        "chocolate_pudding_1"
+      ],
+      "description": "Pick up the chocolate pudding from the living room table.",
+      "precondition": [
+        "on(chocolate_pudding_1, living_room_table)"
+      ],
+      "effect": [
+        "-on(chocolate_pudding_1, living_room_table)",
+        "+grasped(gripper, chocolate_pudding_1)"
+      ],
+      "postcondition": [
+        "grasped(gripper, chocolate_pudding_1)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_chocolate_pudding_1_right_of_plate_1",
+      "skill": "place_on",
+      "arguments": [
+        "chocolate_pudding_1",
+        "living_room_table"
+      ],
+      "description": "Place the chocolate pudding on the table to the right of the plate.",
+      "precondition": [
+        "grasped(gripper, chocolate_pudding_1)",
+        "on(plate_1, living_room_table)"
+      ],
+      "effect": [
+        "-grasped(gripper, chocolate_pudding_1)",
+        "+on(chocolate_pudding_1, living_room_table)",
+        "+right_of(chocolate_pudding_1, plate_1)"
+      ],
+      "postcondition": [
+        "on(chocolate_pudding_1, living_room_table)",
+        "right_of(chocolate_pudding_1, plate_1)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The mug must be grasped before it can be placed on the plate."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "reason": "The pudding must be grasped before it can be placed to the right of the plate."
+    }
+  ]
+}

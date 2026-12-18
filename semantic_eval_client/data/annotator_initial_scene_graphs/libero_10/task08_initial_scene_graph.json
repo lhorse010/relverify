@@ -1,0 +1,55 @@
+{
+  "suite": "libero_10",
+  "task_id": 8,
+  "task": "libero_10_task8",
+  "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "language": "put both moka pots on the stove",
+  "task_relevant_entities": [
+    "moka_pot_1",
+    "moka_pot_2",
+    "flat_stove_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task8.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task08/task08_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 457,
+  "object_list": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "moka_pot_2",
+    "table"
+  ],
+  "available_entities": [
+    "flat_stove_1",
+    "gripper",
+    "moka_pot_1",
+    "moka_pot_2",
+    "table"
+  ],
+  "initial_scene_entities": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "moka_pot_2",
+    "table"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(moka_pot_1, table)",
+    "on(moka_pot_2, table)",
+    "state(flat_stove_1, open)",
+    "state(gripper, transitioning)"
+  ],
+  "initial_relations": [
+    "on(moka_pot_1, table)",
+    "on(moka_pot_2, table)",
+    "state(flat_stove_1, open)",
+    "state(gripper, transitioning)"
+  ],
+  "final_relations": [
+    "on(moka_pot_1, flat_stove_1)",
+    "on(moka_pot_2, flat_stove_1)",
+    "state(flat_stove_1, open)",
+    "state(gripper, transitioning)"
+  ]
+}

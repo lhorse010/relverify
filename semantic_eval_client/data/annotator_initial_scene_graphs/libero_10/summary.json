@@ -1,0 +1,190 @@
+{
+  "suite": "libero_10",
+  "num_tasks": 10,
+  "missing_task_ids": [],
+  "tasks": [
+    {
+      "task_id": 0,
+      "task": "libero_10_task0",
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "source_trace": "sg_outputs/_tmp_openpi_plan_spec_demo_replay_events_probe/libero_10/task00/task00_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task00_initial_scene_graph.json",
+      "object_list": [
+        "alphabet_soup_1",
+        "basket_1",
+        "living_room_table",
+        "tomato_sauce_1"
+      ],
+      "initial_scene_graph": [
+        "on(alphabet_soup_1, living_room_table)",
+        "on(basket_1, living_room_table)",
+        "on(tomato_sauce_1, living_room_table)",
+        "state(gripper, open)"
+      ]
+    },
+    {
+      "task_id": 1,
+      "task": "libero_10_task1",
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "source_trace": "sg_outputs/libero_10_task01/task01_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task01_initial_scene_graph.json",
+      "object_list": [
+        "basket_1",
+        "butter_1",
+        "cream_cheese_1",
+        "living_room_table"
+      ],
+      "initial_scene_graph": [
+        "on(basket_1, living_room_table)",
+        "on(butter_1, living_room_table)",
+        "on(cream_cheese_1, living_room_table)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 2,
+      "task": "libero_10_task2",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "source_trace": "sg_outputs/libero_10_task02/task02_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task02_initial_scene_graph.json",
+      "object_list": [
+        "flat_stove_1",
+        "moka_pot_1",
+        "table"
+      ],
+      "initial_scene_graph": [
+        "on(moka_pot_1, table)",
+        "state(flat_stove_1, closed)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 3,
+      "task": "libero_10_task3",
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "source_trace": "sg_outputs/libero_10_task03/task03_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task03_initial_scene_graph.json",
+      "object_list": [
+        "akita_black_bowl_1",
+        "table",
+        "white_cabinet_1"
+      ],
+      "initial_scene_graph": [
+        "on(akita_black_bowl_1, table)",
+        "state(gripper, transitioning)",
+        "state(white_cabinet_1, open)"
+      ]
+    },
+    {
+      "task_id": 4,
+      "task": "libero_10_task4",
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "source_trace": "sg_outputs/libero_10_task04/task04_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task04_initial_scene_graph.json",
+      "object_list": [
+        "living_room_table",
+        "plate_1",
+        "plate_2",
+        "porcelain_mug_1",
+        "white_yellow_mug_1"
+      ],
+      "initial_scene_graph": [
+        "on(plate_1, living_room_table)",
+        "on(plate_2, living_room_table)",
+        "on(porcelain_mug_1, living_room_table)",
+        "on(white_yellow_mug_1, living_room_table)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 5,
+      "task": "libero_10_task5",
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "source_trace": "sg_outputs/libero_10_task05/task05_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task05_initial_scene_graph.json",
+      "object_list": [
+        "black_book_1",
+        "desk_caddy_1",
+        "study_table"
+      ],
+      "initial_scene_graph": [
+        "on(black_book_1, study_table)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 6,
+      "task": "libero_10_task6",
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "source_trace": "sg_outputs/libero_10_task06/task06_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task06_initial_scene_graph.json",
+      "object_list": [
+        "chocolate_pudding_1",
+        "living_room_table",
+        "plate_1",
+        "porcelain_mug_1"
+      ],
+      "initial_scene_graph": [
+        "on(chocolate_pudding_1, living_room_table)",
+        "on(plate_1, living_room_table)",
+        "on(porcelain_mug_1, living_room_table)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 7,
+      "task": "libero_10_task7",
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "source_trace": "sg_outputs/libero_10_task07/task07_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task07_initial_scene_graph.json",
+      "object_list": [
+        "alphabet_soup_1",
+        "basket_1",
+        "cream_cheese_1",
+        "living_room_table"
+      ],
+      "initial_scene_graph": [
+        "on(alphabet_soup_1, living_room_table)",
+        "on(basket_1, living_room_table)",
+        "on(cream_cheese_1, living_room_table)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 8,
+      "task": "libero_10_task8",
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "source_trace": "sg_outputs/libero_10_task08/task08_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task08_initial_scene_graph.json",
+      "object_list": [
+        "flat_stove_1",
+        "moka_pot_1",
+        "moka_pot_2",
+        "table"
+      ],
+      "initial_scene_graph": [
+        "on(moka_pot_1, table)",
+        "on(moka_pot_2, table)",
+        "state(flat_stove_1, open)",
+        "state(gripper, transitioning)"
+      ]
+    },
+    {
+      "task_id": 9,
+      "task": "libero_10_task9",
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "source_trace": "sg_outputs/libero_10_task09/task09_demo_0.json",
+      "data_path": "semantic_eval_client/data/annotator_initial_scene_graphs/libero_10/task09_initial_scene_graph.json",
+      "object_list": [
+        "microwave_1",
+        "table",
+        "white_yellow_mug_1"
+      ],
+      "initial_scene_graph": [
+        "on(white_yellow_mug_1, table)",
+        "state(gripper, transitioning)",
+        "state(microwave_1, open)"
+      ]
+    }
+  ]
+}

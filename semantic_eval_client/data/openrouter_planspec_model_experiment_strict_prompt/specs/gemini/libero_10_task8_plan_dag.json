@@ -1,0 +1,112 @@
+{
+  "task": "libero_10_task8",
+  "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "language": "put both moka pots on the stove",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "moka_pot_2"
+  ],
+  "allowed_predicates": [
+    "on",
+    "grasped"
+  ],
+  "notes": [
+    "The task is to place two moka pots on the stove. The language does not specify an order, so the two sub-tasks (placing moka_pot_1 and placing moka_pot_2) are modeled as independent branches in the DAG."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_moka_pot_1",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "moka_pot_1"
+      ],
+      "description": "Pick up the first moka pot from the table.",
+      "precondition": [
+        "on(moka_pot_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, moka_pot_1)",
+        "-on(moka_pot_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, moka_pot_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_moka_pot_1_on_stove",
+      "skill": "place_on",
+      "arguments": [
+        "moka_pot_1",
+        "flat_stove_1"
+      ],
+      "description": "Place the first moka pot on the stove.",
+      "precondition": [
+        "grasped(gripper, moka_pot_1)"
+      ],
+      "effect": [
+        "-grasped(gripper, moka_pot_1)",
+        "+on(moka_pot_1, flat_stove_1)"
+      ],
+      "postcondition": [
+        "on(moka_pot_1, flat_stove_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_moka_pot_2",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "moka_pot_2"
+      ],
+      "description": "Pick up the second moka pot from the table.",
+      "precondition": [
+        "on(moka_pot_2, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, moka_pot_2)",
+        "-on(moka_pot_2, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, moka_pot_2)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_moka_pot_2_on_stove",
+      "skill": "place_on",
+      "arguments": [
+        "moka_pot_2",
+        "flat_stove_1"
+      ],
+      "description": "Place the second moka pot on the stove.",
+      "precondition": [
+        "grasped(gripper, moka_pot_2)"
+      ],
+      "effect": [
+        "-grasped(gripper, moka_pot_2)",
+        "+on(moka_pot_2, flat_stove_1)"
+      ],
+      "postcondition": [
+        "on(moka_pot_2, flat_stove_1)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The robot must be grasping moka_pot_1 before it can be placed on the stove."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "reason": "The robot must be grasping moka_pot_2 before it can be placed on the stove."
+    }
+  ]
+}

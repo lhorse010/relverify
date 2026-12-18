@@ -1,0 +1,53 @@
+{
+  "suite": "libero_10",
+  "task_id": 5,
+  "task": "libero_10_task5",
+  "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+  "language": "pick up the book and place it in the back compartment of the caddy",
+  "focus_objects": [
+    "black_book_1",
+    "desk_caddy_1"
+  ],
+  "distractor_entities": [
+    "study_table"
+  ],
+  "observed_entities": [
+    "black_book_1",
+    "desk_caddy_1",
+    "gripper",
+    "study_table"
+  ],
+  "available_entities": [
+    "black_book_1",
+    "desk_caddy_1",
+    "gripper",
+    "study_table"
+  ],
+  "initial_relations": [
+    "on(black_book_1, study_table)",
+    "state(gripper, transitioning)"
+  ],
+  "full_initial_relations": [
+    "on(black_book_1, study_table)",
+    "state(gripper, transitioning)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task5",
+    "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "language": "pick up the book and place it in the back compartment of the caddy",
+    "focus_objects": [
+      "black_book_1",
+      "desk_caddy_1"
+    ],
+    "distractor_entities": [
+      "study_table"
+    ],
+    "notes": [
+      "The book is the movable object to pick up; the desk caddy is the target container, specifically its back compartment. The study_table is only a general support surface and is not needed to verify the goal."
+    ]
+  }
+}

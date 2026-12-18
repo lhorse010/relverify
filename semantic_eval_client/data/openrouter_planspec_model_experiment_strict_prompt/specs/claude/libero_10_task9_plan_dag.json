@@ -1,0 +1,95 @@
+{
+  "task": "libero_10_task9",
+  "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "language": "put the yellow and white mug in the microwave and close it",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "gripper",
+    "microwave_1",
+    "white_yellow_mug_1"
+  ],
+  "allowed_predicates": [
+    "on",
+    "inside",
+    "grasped",
+    "state"
+  ],
+  "notes": [
+    "Task requires picking up mug, placing it in microwave, then closing microwave",
+    "Microwave is already open initially",
+    "Sequential dependency needed between placement and closing"
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_mug",
+      "skill": "pick_up",
+      "arguments": [
+        "white_yellow_mug_1"
+      ],
+      "description": "Pick up the yellow and white mug from the table.",
+      "precondition": [
+        "on(white_yellow_mug_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, white_yellow_mug_1)",
+        "-on(white_yellow_mug_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, white_yellow_mug_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_mug_in_microwave",
+      "skill": "place_in",
+      "arguments": [
+        "white_yellow_mug_1",
+        "microwave_1"
+      ],
+      "description": "Place the mug inside the microwave.",
+      "precondition": [
+        "grasped(gripper, white_yellow_mug_1)",
+        "state(microwave_1, open)"
+      ],
+      "effect": [
+        "+inside(white_yellow_mug_1, microwave_1)",
+        "-grasped(gripper, white_yellow_mug_1)"
+      ],
+      "postcondition": [
+        "inside(white_yellow_mug_1, microwave_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "close_microwave",
+      "skill": "close",
+      "arguments": [
+        "microwave_1"
+      ],
+      "description": "Close the microwave door.",
+      "precondition": [
+        "state(microwave_1, open)"
+      ],
+      "effect": [
+        "+state(microwave_1, closed)",
+        "-state(microwave_1, open)"
+      ],
+      "postcondition": [
+        "state(microwave_1, closed)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "Must pick up mug before placing it in microwave"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "reason": "Must place mug in microwave before closing it"
+    }
+  ]
+}

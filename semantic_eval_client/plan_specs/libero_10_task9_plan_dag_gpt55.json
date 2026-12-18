@@ -1,0 +1,98 @@
+{
+  "task": "libero_10_task9",
+  "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "language": "put the yellow and white mug in the microwave and close it",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "gripper",
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "allowed_predicates": [
+    "on",
+    "inside",
+    "grasped",
+    "state"
+  ],
+  "notes": [
+    "The microwave is already open in the projected initial scene, so no open step is needed.",
+    "The transient predicate state(gripper, transitioning) is intentionally omitted.",
+    "Closing the microwave depends on the mug being inside it."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_white_yellow_mug",
+      "skill": "pick_up",
+      "arguments": [
+        "white_yellow_mug_1"
+      ],
+      "description": "Pick up the yellow and white mug from the table.",
+      "precondition": [
+        "on(white_yellow_mug_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, white_yellow_mug_1)",
+        "-on(white_yellow_mug_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, white_yellow_mug_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_white_yellow_mug_in_microwave",
+      "skill": "place_in",
+      "arguments": [
+        "white_yellow_mug_1",
+        "microwave_1"
+      ],
+      "description": "Place the yellow and white mug inside the open microwave.",
+      "precondition": [
+        "grasped(gripper, white_yellow_mug_1)",
+        "state(microwave_1, open)"
+      ],
+      "effect": [
+        "+inside(white_yellow_mug_1, microwave_1)",
+        "-grasped(gripper, white_yellow_mug_1)"
+      ],
+      "postcondition": [
+        "inside(white_yellow_mug_1, microwave_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "close_microwave",
+      "skill": "close",
+      "arguments": [
+        "microwave_1"
+      ],
+      "description": "Close the microwave after the mug is inside.",
+      "precondition": [
+        "inside(white_yellow_mug_1, microwave_1)",
+        "state(microwave_1, open)"
+      ],
+      "effect": [
+        "+state(microwave_1, closed)",
+        "-state(microwave_1, open)"
+      ],
+      "postcondition": [
+        "inside(white_yellow_mug_1, microwave_1)",
+        "state(microwave_1, closed)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The mug must be grasped before it can be placed in the microwave."
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "reason": "The mug must be inside the microwave before the microwave is closed."
+    }
+  ]
+}

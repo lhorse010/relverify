@@ -1,0 +1,75 @@
+{
+  "num_episodes": 500,
+  "by_task_and_fault": {
+    "task00": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task01": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task02": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task03": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task04": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task05": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task06": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task07": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task08": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    },
+    "task09": {
+      "clean": 10,
+      "gripper_release": 10,
+      "shift_object": 10,
+      "arm_translate": 10,
+      "arm_rotate": 10
+    }
+  }
+}

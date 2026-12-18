@@ -1,0 +1,56 @@
+{
+  "suite": "libero_10",
+  "task_id": 3,
+  "task": "libero_10_task3",
+  "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "focus_objects": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+  ],
+  "distractor_entities": [
+    "table"
+  ],
+  "observed_entities": [
+    "akita_black_bowl_1",
+    "gripper",
+    "table",
+    "white_cabinet_1"
+  ],
+  "available_entities": [
+    "akita_black_bowl_1",
+    "gripper",
+    "table",
+    "white_cabinet_1"
+  ],
+  "initial_relations": [
+    "on(akita_black_bowl_1, table)",
+    "state(gripper, transitioning)",
+    "state(white_cabinet_1, open)"
+  ],
+  "full_initial_relations": [
+    "on(akita_black_bowl_1, table)",
+    "state(gripper, transitioning)",
+    "state(white_cabinet_1, open)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task3",
+    "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+    "focus_objects": [
+      "akita_black_bowl_1",
+      "white_cabinet_1"
+    ],
+    "distractor_entities": [
+      "table"
+    ],
+    "notes": [
+      "white_cabinet_1 is included because its bottom drawer is the target container and must be closed.",
+      "table is not needed to verify the final goal."
+    ]
+  }
+}

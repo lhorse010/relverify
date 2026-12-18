@@ -1,0 +1,82 @@
+{
+  "task": "libero_10_task2",
+  "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+  "language": "turn on the stove and put the moka pot on it",
+  "task_relevant_entities": [
+    "flat_stove_1",
+    "moka_pot_1",
+    "table",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "grasped",
+    "on",
+    "state"
+  ],
+  "notes": [
+    "state(flat_stove_1, open) represents the stove being on; state(flat_stove_1, closed) represents the stove being off.",
+    "The projected transient predicate state(gripper, transitioning) is intentionally not used."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "turn_on_flat_stove",
+      "skill": "turn_on",
+      "arguments": [
+        "flat_stove_1"
+      ],
+      "description": "Turn on the stove.",
+      "precondition": [
+        "state(flat_stove_1, closed)"
+      ],
+      "effect": [
+        "-state(flat_stove_1, closed)",
+        "+state(flat_stove_1, open)"
+      ],
+      "postcondition": [
+        "state(flat_stove_1, open)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "pick_up_moka_pot",
+      "skill": "pick_up",
+      "arguments": [
+        "moka_pot_1"
+      ],
+      "description": "Pick up the moka pot from the table.",
+      "precondition": [
+        "on(moka_pot_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, moka_pot_1)",
+        "-on(moka_pot_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, moka_pot_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "place_moka_pot_on_flat_stove",
+      "skill": "place_on",
+      "arguments": [
+        "moka_pot_1",
+        "flat_stove_1"
+      ],
+      "description": "Place the moka pot on the stove.",
+      "precondition": [
+        "grasped(gripper, moka_pot_1)",
+        "state(flat_stove_1, open)"
+      ],
+      "effect": [
+        "+on(moka_pot_1, flat_stove_1)",
+        "-grasped(gripper, moka_pot_1)"
+      ],
+      "postcondition": [
+        "on(moka_pot_1, flat_stove_1)",
+        "state(flat_stove_1, open)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+ARTIFACT_AUDIT.json
+PAPER_ALIGNMENT.md
+RELEASE_MANIFEST.json
+docs/
+figures/
+scripts/paper/
+outputs/
+.cache/
+data/generated/
+data/videos/real_robot/

@@ -1,0 +1,98 @@
+{
+  "task": "libero_10_task3",
+  "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "akita_black_bowl_1",
+    "white_cabinet_1",
+    "gripper",
+    "table"
+  ],
+  "allowed_predicates": [
+    "grasped",
+    "inside",
+    "on",
+    "state"
+  ],
+  "notes": [
+    "The cabinet is an articulated entity with an open bottom drawer initially open.",
+    "The black bowl is initially on the table.",
+    "The plan involves picking up the bowl, placing it inside the bottom drawer, and then closing the drawer.",
+    "The gripper state predicates are avoided as per instructions."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_black_bowl",
+      "skill": "pick_up",
+      "arguments": [
+        "akita_black_bowl_1"
+      ],
+      "description": "Pick up the black bowl from the table.",
+      "precondition": [
+        "on(akita_black_bowl_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, akita_black_bowl_1)",
+        "-on(akita_black_bowl_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, akita_black_bowl_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_black_bowl_in_bottom_drawer",
+      "skill": "place_in",
+      "arguments": [
+        "akita_black_bowl_1",
+        "white_cabinet_1"
+      ],
+      "description": "Place the black bowl inside the bottom drawer of the cabinet.",
+      "precondition": [
+        "grasped(gripper, akita_black_bowl_1)",
+        "state(white_cabinet_1, open)"
+      ],
+      "effect": [
+        "-grasped(gripper, akita_black_bowl_1)",
+        "+inside(akita_black_bowl_1, white_cabinet_1)"
+      ],
+      "postcondition": [
+        "inside(akita_black_bowl_1, white_cabinet_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "close_bottom_drawer",
+      "skill": "close",
+      "arguments": [
+        "white_cabinet_1"
+      ],
+      "description": "Close the bottom drawer of the cabinet.",
+      "precondition": [
+        "state(white_cabinet_1, open)",
+        "inside(akita_black_bowl_1, white_cabinet_1)"
+      ],
+      "effect": [
+        "-state(white_cabinet_1, open)",
+        "+state(white_cabinet_1, closed)"
+      ],
+      "postcondition": [
+        "state(white_cabinet_1, closed)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "Must grasp the bowl before placing it inside the drawer."
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "reason": "The drawer must be open and the bowl placed inside before closing the drawer."
+    }
+  ]
+}

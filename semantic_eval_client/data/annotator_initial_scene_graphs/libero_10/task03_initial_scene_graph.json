@@ -1,0 +1,49 @@
+{
+  "suite": "libero_10",
+  "task_id": 3,
+  "task": "libero_10_task3",
+  "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "task_relevant_entities": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task3.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task03/task03_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 261,
+  "object_list": [
+    "akita_black_bowl_1",
+    "table",
+    "white_cabinet_1"
+  ],
+  "available_entities": [
+    "akita_black_bowl_1",
+    "gripper",
+    "table",
+    "white_cabinet_1"
+  ],
+  "initial_scene_entities": [
+    "akita_black_bowl_1",
+    "table",
+    "white_cabinet_1"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(akita_black_bowl_1, table)",
+    "state(gripper, transitioning)",
+    "state(white_cabinet_1, open)"
+  ],
+  "initial_relations": [
+    "on(akita_black_bowl_1, table)",
+    "state(gripper, transitioning)",
+    "state(white_cabinet_1, open)"
+  ],
+  "final_relations": [
+    "inside(akita_black_bowl_1, white_cabinet_1)",
+    "near(akita_black_bowl_1, white_cabinet_1)",
+    "state(gripper, open)",
+    "state(white_cabinet_1, closed)"
+  ]
+}

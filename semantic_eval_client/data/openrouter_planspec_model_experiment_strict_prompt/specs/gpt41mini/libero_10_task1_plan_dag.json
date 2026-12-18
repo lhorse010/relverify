@@ -1,0 +1,117 @@
+{
+  "task": "libero_10_task1",
+  "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+  "language": "put both the cream cheese box and the butter in the basket",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "basket_1",
+    "butter_1",
+    "cream_cheese_1",
+    "gripper"
+  ],
+  "allowed_predicates": [
+    "grasped",
+    "inside",
+    "on"
+  ],
+  "notes": [
+    "The plan involves picking up each item and placing it inside the basket.",
+    "No ordering dependency between placing butter and cream cheese as both must be inside the basket.",
+    "Preconditions ensure objects are on the table before picking up.",
+    "Postconditions ensure objects are inside the basket after placement."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_butter",
+      "skill": "pick_up",
+      "arguments": [
+        "butter_1"
+      ],
+      "description": "Pick up the butter from the living room table.",
+      "precondition": [
+        "on(butter_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, butter_1)",
+        "-on(butter_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, butter_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_butter_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "butter_1",
+        "basket_1"
+      ],
+      "description": "Place the butter inside the basket.",
+      "precondition": [
+        "grasped(gripper, butter_1)",
+        "on(basket_1, living_room_table)"
+      ],
+      "effect": [
+        "-grasped(gripper, butter_1)",
+        "+inside(butter_1, basket_1)"
+      ],
+      "postcondition": [
+        "inside(butter_1, basket_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pick_up_cream_cheese",
+      "skill": "pick_up",
+      "arguments": [
+        "cream_cheese_1"
+      ],
+      "description": "Pick up the cream cheese box from the living room table.",
+      "precondition": [
+        "on(cream_cheese_1, living_room_table)"
+      ],
+      "effect": [
+        "+grasped(gripper, cream_cheese_1)",
+        "-on(cream_cheese_1, living_room_table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, cream_cheese_1)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "place_cream_cheese_in_basket",
+      "skill": "place_in",
+      "arguments": [
+        "cream_cheese_1",
+        "basket_1"
+      ],
+      "description": "Place the cream cheese box inside the basket.",
+      "precondition": [
+        "grasped(gripper, cream_cheese_1)",
+        "on(basket_1, living_room_table)"
+      ],
+      "effect": [
+        "-grasped(gripper, cream_cheese_1)",
+        "+inside(cream_cheese_1, basket_1)"
+      ],
+      "postcondition": [
+        "inside(cream_cheese_1, basket_1)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "Must pick up butter before placing it in the basket."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "reason": "Must pick up cream cheese before placing it in the basket."
+    }
+  ]
+}

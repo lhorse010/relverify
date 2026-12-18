@@ -1,0 +1,68 @@
+{
+  "suite": "libero_10",
+  "task_id": 4,
+  "task": "libero_10_task4",
+  "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+  "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+  "focus_objects": [
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "distractor_entities": [
+    "living_room_table"
+  ],
+  "observed_entities": [
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "available_entities": [
+    "gripper",
+    "living_room_table",
+    "plate_1",
+    "plate_2",
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+  ],
+  "initial_relations": [
+    "on(plate_1, living_room_table)",
+    "on(plate_2, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "on(white_yellow_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "full_initial_relations": [
+    "on(plate_1, living_room_table)",
+    "on(plate_2, living_room_table)",
+    "on(porcelain_mug_1, living_room_table)",
+    "on(white_yellow_mug_1, living_room_table)",
+    "state(gripper, transitioning)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task4",
+    "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    "focus_objects": [
+      "plate_1",
+      "plate_2",
+      "porcelain_mug_1",
+      "white_yellow_mug_1"
+    ],
+    "distractor_entities": [
+      "living_room_table"
+    ],
+    "notes": [
+      "porcelain_mug_1 is selected as the white mug; white_yellow_mug_1 is selected as the yellow and white mug.",
+      "Both plates are included because they are the target surfaces and are needed to distinguish the left plate from the right plate."
+    ]
+  }
+}

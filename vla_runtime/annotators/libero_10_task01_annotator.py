@@ -1,0 +1,7 @@
+"""LIBERO-10 task 01 scene-graph annotator."""
+
+from vla_runtime.scene_graph_annotator import SceneGraphAnnotator
+
+
+class Task01SceneGraphAnnotator(SceneGraphAnnotator):
+    """Use the shared geometric relation extractor for task 01."""

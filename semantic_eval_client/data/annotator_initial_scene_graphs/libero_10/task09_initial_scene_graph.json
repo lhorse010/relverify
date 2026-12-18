@@ -1,0 +1,49 @@
+{
+  "suite": "libero_10",
+  "task_id": 9,
+  "task": "libero_10_task9",
+  "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "language": "put the yellow and white mug in the microwave and close it",
+  "task_relevant_entities": [
+    "white_yellow_mug_1",
+    "microwave_1"
+  ],
+  "metadata_source": "task_specs/libero_10_task9.json",
+  "source_type": "annotator_demo_trace",
+  "source_trace": "sg_outputs/libero_10_task09/task09_demo_0.json",
+  "demo": "demo_0",
+  "n_steps": 329,
+  "object_list": [
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "available_entities": [
+    "gripper",
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "initial_scene_entities": [
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "object_list_source": "union of annotator initial_scene_graph entities and task_relevant_entities",
+  "initial_scene_graph": [
+    "on(white_yellow_mug_1, table)",
+    "state(gripper, transitioning)",
+    "state(microwave_1, open)"
+  ],
+  "initial_relations": [
+    "on(white_yellow_mug_1, table)",
+    "state(gripper, transitioning)",
+    "state(microwave_1, open)"
+  ],
+  "final_relations": [
+    "inside(white_yellow_mug_1, microwave_1)",
+    "near(white_yellow_mug_1, microwave_1)",
+    "state(gripper, transitioning)",
+    "state(microwave_1, closed)"
+  ]
+}

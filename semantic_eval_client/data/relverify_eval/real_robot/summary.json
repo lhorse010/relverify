@@ -1,0 +1,200 @@
+{
+  "num_episodes": 100,
+  "metrics": {
+    "total": 100,
+    "success": 20,
+    "failure": 80,
+    "tp": 80,
+    "fn": 0,
+    "fp": 0,
+    "tn": 20,
+    "failure_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "accuracy": 1.0
+  },
+  "psem": 0.96,
+  "psiou": 0.96,
+  "tasks": {
+    "banana_then_apple_on_blue_plate": {
+      "num_episodes": 50,
+      "metrics": {
+        "total": 50,
+        "success": 10,
+        "failure": 40,
+        "tp": 40,
+        "fn": 0,
+        "fp": 0,
+        "tn": 10,
+        "failure_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "accuracy": 1.0
+      },
+      "psem": 0.92,
+      "psiou": 0.92,
+      "progress_set_mismatches": [
+        "r1_banana_then_apple_blue_plate_ep010_wrong_grasp_object",
+        "r1_banana_then_apple_blue_plate_ep013_wrong_grasp_object",
+        "r1_banana_then_apple_blue_plate_ep014_wrong_grasp_object",
+        "r1_banana_then_apple_blue_plate_ep017_wrong_grasp_object"
+      ],
+      "by_type": {
+        "apple_drop": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "banana_drop": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "clean_success": {
+          "total": 10,
+          "success": 10,
+          "failure": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 10,
+          "failure_recall": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 0.0,
+          "accuracy": 1.0
+        },
+        "order_violation": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "wrong_grasp_object": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "max_hypothesis_count": 2
+    },
+    "red_block_on_yellow_block": {
+      "num_episodes": 50,
+      "metrics": {
+        "total": 50,
+        "success": 10,
+        "failure": 40,
+        "tp": 40,
+        "fn": 0,
+        "fp": 0,
+        "tn": 10,
+        "failure_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "accuracy": 1.0
+      },
+      "psem": 1.0,
+      "psiou": 1.0,
+      "progress_set_mismatches": [],
+      "by_type": {
+        "block_drop": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "clean_success": {
+          "total": 10,
+          "success": 10,
+          "failure": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 10,
+          "failure_recall": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 0.0,
+          "accuracy": 1.0
+        },
+        "reversed_stack": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "wrong_grasp_object": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "wrong_on_put": {
+          "total": 10,
+          "success": 0,
+          "failure": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "failure_recall": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "max_hypothesis_count": 1
+    }
+  },
+  "review_workbook": "semantic_eval_client/data/step_tracking_human_review/real_robot_review.xlsx"
+}

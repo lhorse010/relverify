@@ -1,0 +1,55 @@
+{
+  "suite": "libero_10",
+  "task_id": 9,
+  "task": "libero_10_task9",
+  "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "language": "put the yellow and white mug in the microwave and close it",
+  "focus_objects": [
+    "microwave_1",
+    "white_yellow_mug_1"
+  ],
+  "distractor_entities": [
+    "table"
+  ],
+  "observed_entities": [
+    "gripper",
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "available_entities": [
+    "gripper",
+    "microwave_1",
+    "table",
+    "white_yellow_mug_1"
+  ],
+  "initial_relations": [
+    "on(white_yellow_mug_1, table)",
+    "state(gripper, transitioning)",
+    "state(microwave_1, open)"
+  ],
+  "full_initial_relations": [
+    "on(white_yellow_mug_1, table)",
+    "state(gripper, transitioning)",
+    "state(microwave_1, open)"
+  ],
+  "projection": {
+    "method": "keep predicates involving focus objects; keep support/container/landmark arguments attached to focus predicates; keep gripper state",
+    "dropped_relations": []
+  },
+  "focus_selection": {
+    "task": "libero_10_task9",
+    "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "language": "put the yellow and white mug in the microwave and close it",
+    "focus_objects": [
+      "microwave_1",
+      "white_yellow_mug_1"
+    ],
+    "distractor_entities": [
+      "table"
+    ],
+    "notes": [
+      "The mug is the movable object to place; the microwave is the target container/articulated object that must be closed."
+    ]
+  }
+}

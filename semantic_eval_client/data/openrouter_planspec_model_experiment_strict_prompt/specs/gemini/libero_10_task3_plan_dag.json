@@ -1,0 +1,97 @@
+{
+  "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "plan_type": "task_plan_dag",
+  "task_relevant_entities": [
+    "akita_black_bowl_1",
+    "white_cabinet_1",
+    "gripper",
+    "table"
+  ],
+  "allowed_predicates": [
+    "on",
+    "inside",
+    "grasped",
+    "state"
+  ],
+  "notes": [
+    "The entity 'white_cabinet_1' is assumed to be the drawer that can be opened, closed, and can contain objects."
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "pick_up_bowl",
+      "skill": "pick_up",
+      "arguments": [
+        "gripper",
+        "akita_black_bowl_1"
+      ],
+      "description": "Pick up the black bowl from the table.",
+      "precondition": [
+        "on(akita_black_bowl_1, table)"
+      ],
+      "effect": [
+        "+grasped(gripper, akita_black_bowl_1)",
+        "-on(akita_black_bowl_1, table)"
+      ],
+      "postcondition": [
+        "grasped(gripper, akita_black_bowl_1)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "place_bowl_in_drawer",
+      "skill": "place_in",
+      "arguments": [
+        "gripper",
+        "akita_black_bowl_1",
+        "white_cabinet_1"
+      ],
+      "description": "Place the black bowl inside the open cabinet drawer.",
+      "precondition": [
+        "grasped(gripper, akita_black_bowl_1)",
+        "state(white_cabinet_1, open)"
+      ],
+      "effect": [
+        "-grasped(gripper, akita_black_bowl_1)",
+        "+inside(akita_black_bowl_1, white_cabinet_1)"
+      ],
+      "postcondition": [
+        "inside(akita_black_bowl_1, white_cabinet_1)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "close_drawer",
+      "skill": "close",
+      "arguments": [
+        "gripper",
+        "white_cabinet_1"
+      ],
+      "description": "Close the cabinet drawer.",
+      "precondition": [
+        "state(white_cabinet_1, open)"
+      ],
+      "effect": [
+        "-state(white_cabinet_1, open)",
+        "+state(white_cabinet_1, closed)"
+      ],
+      "postcondition": [
+        "state(white_cabinet_1, closed)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": 0,
+      "to": 1,
+      "reason": "The bowl must be picked up before it can be placed in the drawer."
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "reason": "The bowl must be placed inside the drawer before the drawer is closed to fulfill the task instruction."
+    }
+  ]
+}
